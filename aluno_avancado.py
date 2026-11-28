@@ -3,7 +3,7 @@ from plano import Plano
 
 class AlunoAvancado(AlunoIniciante):
     def __init__(self, nome, idade, plano):
-        super().__init__(idade, nome, plano)
+        super().__init__(nome, idade, plano)
 
     def exibir_identificacao(self):
         return super().exibir_identificacao()
