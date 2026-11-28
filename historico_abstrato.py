@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from historico_error import Historico_Error
 
 class Historico(ABC):
     def __init__(self, pessoa):
@@ -9,13 +10,23 @@ class Historico(ABC):
     @property
     def pessoa(self):
         return self.__pessoa
+
+    @property
+    def contador_aulas(self):
+        return self.__contador_aulas
+
+    @property
+    def aulas_realizadas(self):
+        return self.__aulas_realizadas
     
+    def total_aulas(self, total):
+        self.__aulas_realizadas = total
+
+    def incrementar_aula(self):
+        # Cada vez que o aluno confirma presença ou o professor realiza aula
+        self.__contador_aulas += 1
+
+    @abstractmethod
     def gerar_historico(self):
-        #Aqui vai ter try/except no main para não dar erro (zero division error)
-        return "Frequência: ", self.__contador_aulas / self.__aulas_realizadas
-    
-    def realizar_aula(self):
-        if True: #(aluno avancado ou aluno iniciantes confirmou presença no tatame)
-            self.__contador_aulas = self.__contador_aulas + 1
-        else:
-            #(não sei ainda o que vai ser o else. Acho q vai ser try/except no main)
+        # as classes filhas (histórico aluno e professor tem sua própria formatação)
+        pass
