@@ -1,5 +1,3 @@
-# class Tatame:
-#     def __init__(self, nome, horarios_disponiveis, professor):
 from tatame_error import Tatame_Error
 class Tatame:
     def __init__(self, numero, horario, limite_vagas, professor=None):
@@ -34,13 +32,26 @@ class Tatame:
     def alunos_presentes(self):
         return self.__alunos_presentes
 
-    def adicionar_aluno(self, aluno):
-        if not self.__reservado: #se um tamame estiver livre
-            raise Tatame_Error("Erro: O tatame ainda não foi reservado por um professor.")
+    def confirmar_presenca(self, aluno):
+        # 1. Ve se o tatame foi reservado por um professor
+        if not self.__reservado:
+            raise Tatame_Error("Este tatame ainda não foi reservado por um professor.")
         
+        # 2. teste do limite de vagas
         if len(self.__alunos_presentes) >= self.__limite_vagas:
-            raise Tatame_Error("Erro tatame cheio: Todas as vagas para este tatame já foram preenchidas.")
+            raise Tatame_Error("Todas as vagas para este tatame já foram preenchidas.")
         
+        # 3. Ve se o aluno já marcou presença em outro horário
+        if not aluno.disponivel:
+            raise Tatame_Error(f"O aluno {aluno.nome} já confirmou presença em outra aula neste horário!")
+        
+        # 4. Verifica se a o plano ta em dia
+        if not aluno.plano.aluno_pagou:
+            raise Tatame_Error(f"O plano do aluno {aluno.nome} está vencido ou com pagamento pendente.")
+        
+        # else: adiciona, ocupa o aluno e coloca no histórico
         self.__alunos_presentes.append(aluno)
+        aluno.ocupar_aluno()
+        aluno.historico.incrementar_aula()
         
-        
+        return f"{aluno.nome}: sua presença foi confirmada no aula do Tatame {self.__numero}"
