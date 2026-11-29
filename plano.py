@@ -1,9 +1,9 @@
-from datetime import date
+from datetime import date, timedelta
 
 class Plano:
     def __init__(self, valor_plano, data_assinatura, aluno):
         self.__valor_plano = valor_plano
-        self.__data_assinatura = date
+        self.__data_assinatura = data_assinatura
         self.__aluno = aluno
         self.__aluno_pagou = True
 
@@ -17,17 +17,19 @@ class Plano:
 
     @property
     def aluno_pagou(self):
-        if self.__data_assinatura + 30 > date.today():
-            self.__aluno_pagou = False
+        venceu = self.__data_assinatura + timedelta(days = 30)
+        if venceu > date.today():
+            return self.__aluno_pagou = True
         else:
-            self.__aluno_pagou = True
+            return self.__aluno_pagou = False
 
     
     def checar_vencimento(self):
+        venceu = self.__data_assinatura + timedelta(days = 30)
         if self.__aluno_pagou == True:
-            return f"Plano em dia.\nData do próximo pagamento: {self.__data_assinatura + 30}."
+            return f"Plano em dia.\nData do próximo pagamento: {venceu}."
         else:
-            return f"Plano venceu no dia {self.__data_assinatura + 30}."
+            return f"Plano venceu no dia {venceu}."
 
     
     
