@@ -1,57 +1,60 @@
-from tatame_error import Tatame_Error
 class Tatame:
-    def __init__(self, numero, horario, limite_vagas, professor=None):
-        self.__numero = numero
-        self.__horario = horario
+    def __init__(self, nome, horarios, limite_vagas):
+        self.__nome = nome
+        self.__horarios = horarios
         self.__limite_vagas = limite_vagas
-        self.__professor = professor 
-        self.__reservado = False
-        self.__alunos_presentes = []
+        self.__reservas = [
+            [horarios, None, []] for horarios in self.__horarios
+        ] 
 
     @property
-    def numero(self):
-        return self.__numero
+    def nome(self):
+        return self.__nome
 
     @property
-    def horario(self):
-        return self.__horario
+    def horarios(self):
+        return self.__horarios
 
     @property
     def limite_vagas(self):
         return self.__limite_vagas
 
     @property
-    def professor(self):
-        return self.__professor
+    def reservas(self):
+        return self.__reservas
 
-    @property
-    def reservado(self):
-        return self.__reservado
+    def reservar(self, professor, horario):
+        if horario not in self.__horarios:
+            raise Exception("O tatame não está disponível para reservas neste horário!")
+        for reserva in self.__reservas:
+            if reserva[0] == horario:
+                if reserva[1] == None:
+                    reserva[1] = professor
+                    return f"{horario}:00 reservado para o professor {professor}."
+                else:
+                    raise Exception(f"Tatame {self.__nome} já foi reservado por {reserva[1]}.")
 
-    @property
-    def alunos_presentes(self):
-        return self.__alunos_presentes
-
-    def confirmar_presenca(self, aluno):
-        # 1. Ve se o tatame foi reservado por um professor
-        if not self.__reservado:
-            raise Tatame_Error("Este tatame ainda não foi reservado por um professor.")
-        
-        # 2. teste do limite de vagas
-        if len(self.__alunos_presentes) >= self.__limite_vagas:
-            raise Tatame_Error("Todas as vagas para este tatame já foram preenchidas.")
-        
-        # 3. Ve se o aluno já marcou presença em outro horário
-        if not aluno.disponivel:
-            raise Tatame_Error(f"O aluno {aluno.nome} já confirmou presença em outra aula neste horário!")
-        
-        # 4. Verifica se a o plano ta em dia
-        if not aluno.plano.aluno_pagou:
-            raise Tatame_Error(f"O plano do aluno {aluno.nome} está vencido ou com pagamento pendente.")
-        
-        # else: adiciona, ocupa o aluno e coloca no histórico
-        self.__alunos_presentes.append(aluno)
-        aluno.ocupar_aluno()
-        aluno.historico.incrementar_aula()
-        
-        return f"{aluno.nome}: sua presença foi confirmada no aula do Tatame {self.__numero}"
+    def cancelar_reserva(self, professor, horario):
+        if horario not in self.__horarios:
+            raise Exception("O tatame não funciona no horário informado!")
+        for reserva in self.__reservas:
+            if reserva[0] == horario:
+                if reserva[1] == professor:
+                    reserva[1] = None
+                    return "Reserva cancelada!"
+                else:
+                    raise Exception(f"Tatame NÃO reservado por {professor}!")
+                    
+    def confirmar_presenca(self, aluno, horario):
+        if horario in aluno.horarios_marcados:
+            raise Exception("Você já possui uma aula neste horário!")
+        if horario not in self.__horarios:
+            raise Exception (f"Não existe aula no tatame {self.__nome} neste horário!")
+        for reserva in self.__reservas:
+            if reserva[0] == horario:
+                if reserva[1] == None:
+                    raise Exception("Este horário ainda não possui professor!")
+                if len(reserva[2]) >= self.__limite_vagas:
+                    raise Exception("Não há vagas mais disponíveis para esse horário!")
+                reserva[2].append(aluno)
+                return "Presença confirmada!"
