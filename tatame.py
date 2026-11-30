@@ -24,6 +24,9 @@ class Tatame:
     def reservas(self):
         return self.__reservas
 
+    self.__contador_aulas = 0
+        self.__aulas_realizadas = 0
+
     def reservar(self, professor, horario):
         if horario not in self.__horarios:
             raise TatameError("O tatame não está disponível para reservas neste horário!")
@@ -31,6 +34,8 @@ class Tatame:
             if reserva[0] == horario:
                 if reserva[1] == None:
                     reserva[1] = professor
+                    Historico.contador_aulas() = Historico.contador_aulas() + 1
+                    HistoricoProfessor.aulas_realizadas() = HistoricoProfessor.aulas_realizadas() + 1
                     return f"{horario}:00 reservado para o professor {professor}."
                 else:
                     raise TatameError(f"Tatame {self.__nome} já foi reservado por {reserva[1]}.")
@@ -42,6 +47,8 @@ class Tatame:
             if reserva[0] == horario:
                 if reserva[1] == professor:
                     reserva[1] = None
+                    Historico.contador_aulas() = Historico.contador_aulas() - 1
+                    HistoricoProfessor.aulas_realizadas() = HistoricoProfessor.aulas_realizadas() - 1
                     return "Reserva cancelada!"
                 else:
                     raise TatameError(f"Tatame NÃO reservado por {professor}!")
@@ -60,6 +67,7 @@ class Tatame:
                         raise Exception("Não há vagas mais disponíveis para esse horário!")
                     reserva[2].append(aluno)
                     aluno.horarios_marcados.append(reserva[0])
+                    HistoricoAluno.aulas_realizadas() = HistoricoAluno.aulas_realizadas() + 1
                     return "Presença confirmada!"
         else:
             return "A opção de confirmar presença é inválida pois sua assinatura NÃO está em dia"
