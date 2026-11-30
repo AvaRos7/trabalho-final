@@ -48,7 +48,7 @@ class Tatame:
                     
     def confirmar_presenca(self, aluno, horario):
         if Plano.aluno_pagou() == True:
-            if horario in aluno.horarios_marcados:
+            if horario in aluno.horarios_marcados():
                 raise Exception("Você já possui uma aula neste horário!")
             if horario not in self.__horarios:
                 raise Exception (f"Não existe aula no tatame {self.__nome} neste horário!")
