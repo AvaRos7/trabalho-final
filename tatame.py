@@ -1,3 +1,4 @@
+from tatame_error import TatameError
 class Tatame:
     def __init__(self, nome, horarios, limite_vagas):
         self.__nome = nome
@@ -25,25 +26,25 @@ class Tatame:
 
     def reservar(self, professor, horario):
         if horario not in self.__horarios:
-            raise Exception("O tatame não está disponível para reservas neste horário!")
+            raise TatameError("O tatame não está disponível para reservas neste horário!")
         for reserva in self.__reservas:
             if reserva[0] == horario:
                 if reserva[1] == None:
                     reserva[1] = professor
                     return f"{horario}:00 reservado para o professor {professor}."
                 else:
-                    raise Exception(f"Tatame {self.__nome} já foi reservado por {reserva[1]}.")
+                    raise TatameError(f"Tatame {self.__nome} já foi reservado por {reserva[1]}.")
 
     def cancelar_reserva(self, professor, horario):
         if horario not in self.__horarios:
-            raise Exception("O tatame não funciona no horário informado!")
+            raise TatameError("O tatame não funciona no horário informado!")
         for reserva in self.__reservas:
             if reserva[0] == horario:
                 if reserva[1] == professor:
                     reserva[1] = None
                     return "Reserva cancelada!"
                 else:
-                    raise Exception(f"Tatame NÃO reservado por {professor}!")
+                    raise TatameError(f"Tatame NÃO reservado por {professor}!")
                     
     def confirmar_presenca(self, aluno, horario):
         if horario in aluno.horarios_marcados:
