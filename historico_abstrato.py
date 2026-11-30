@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from historico_error import Historico_Error
 
 class Historico(ABC):
     def __init__(self, pessoa):
@@ -19,14 +18,6 @@ class Historico(ABC):
     def aulas_realizadas(self):
         return self.__aulas_realizadas
     
-    def total_aulas(self, total):
-        self.__aulas_realizadas = total
-
-    def incrementar_aula(self):
-        # Cada vez que o aluno confirma presença ou o professor realiza aula
-        self.__contador_aulas += 1
-
     @abstractmethod
     def gerar_historico(self):
-        # as classes filhas (histórico aluno e professor tem sua própria formatação)
         pass
