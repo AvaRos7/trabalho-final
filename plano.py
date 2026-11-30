@@ -20,8 +20,10 @@ class Plano:
         venceu = self.__data_assinatura + timedelta(days = 30)
         if venceu > date.today():
             self.__aluno_pagou = True
+            Return self.__aluno_pagou
         else:
             self.__aluno_pagou = False
+            Return self.__aluno_pagou
 
     
     def checar_vencimento(self):
