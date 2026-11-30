@@ -57,4 +57,5 @@ class Tatame:
                 if len(reserva[2]) >= self.__limite_vagas:
                     raise Exception("Não há vagas mais disponíveis para esse horário!")
                 reserva[2].append(aluno)
+                aluno.horarios_marcados.append(reserva[0])
                 return "Presença confirmada!"
