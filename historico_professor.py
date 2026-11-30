@@ -6,7 +6,4 @@ class HistoricoProfessor(Historico):
             frequencia = (self.contador_aulas / self.aulas_realizadas) * 100
         except ZeroDivisionError:
             frequencia = 0.0
-            
-        return (f"Histórico do Professor: {self.pessoa.nome} \n"
-                f"Aulas realizadas: {self.contador_aulas}\n"
-                f"Frequência/Aproveitamento: {frequencia:.2f}%")
+        return (f"Histórico do Professor: {self.pessoa.nome} \nAulas realizadas: {self.contador_aulas}\nFrequência/Aproveitamento: {frequencia:.2f}%")
