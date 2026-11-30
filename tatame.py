@@ -47,16 +47,19 @@ class Tatame:
                     raise TatameError(f"Tatame NÃO reservado por {professor}!")
                     
     def confirmar_presenca(self, aluno, horario):
-        if horario in aluno.horarios_marcados:
-            raise Exception("Você já possui uma aula neste horário!")
-        if horario not in self.__horarios:
-            raise Exception (f"Não existe aula no tatame {self.__nome} neste horário!")
-        for reserva in self.__reservas:
-            if reserva[0] == horario:
-                if reserva[1] == None:
-                    raise Exception("Este horário ainda não possui professor!")
-                if len(reserva[2]) >= self.__limite_vagas:
-                    raise Exception("Não há vagas mais disponíveis para esse horário!")
-                reserva[2].append(aluno)
-                aluno.horarios_marcados.append(reserva[0])
-                return "Presença confirmada!"
+        if Plano.aluno_pagou() == True:
+            if horario in aluno.horarios_marcados:
+                raise Exception("Você já possui uma aula neste horário!")
+            if horario not in self.__horarios:
+                raise Exception (f"Não existe aula no tatame {self.__nome} neste horário!")
+            for reserva in self.__reservas:
+                if reserva[0] == horario:
+                    if reserva[1] == None:
+                        raise Exception("Este horário ainda não possui professor!")
+                    if len(reserva[2]) >= self.__limite_vagas:
+                        raise Exception("Não há vagas mais disponíveis para esse horário!")
+                    reserva[2].append(aluno)
+                    aluno.horarios_marcados.append(reserva[0])
+                    return "Presença confirmada!"
+        else:
+            return "A opção de confirmar presença é inválida pois sua assinatura NÃO está em dia"
