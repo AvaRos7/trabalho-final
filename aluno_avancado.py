@@ -4,7 +4,7 @@ from plano import Plano
 class AlunoAvancado(AlunoIniciante):
     def __init__(self, nome, idade, plano):
         super().__init__(nome, idade, plano)
-        self.__horarios_marcados = []
+        self.horarios_marcados = []
 
     def exibir_identificacao(self):
         return super().exibir_identificacao()
