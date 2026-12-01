@@ -20,6 +20,10 @@ class Historico(ABC):
 
     def adicionar_aula(self):
         self.__aulas_realizadas = self.__aulas_realizadas + 1
+
+    @classmethod
+    def adicionar_aula_realizada(cls):
+        Historico.__aulas_realizadas += 1
     
     @abstractmethod
     def gerar_historico(self):
