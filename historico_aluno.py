@@ -1,6 +1,9 @@
 from historico_abstrato import Historico
 
 class HistoricoAluno(Historico):
+    def __init__(self):
+        super().__init__()
+
     def gerar_historico(self):
         try:
             frequencia = (self.contador_aulas / self.aulas_realizadas) * 100
