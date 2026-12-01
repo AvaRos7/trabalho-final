@@ -6,6 +6,7 @@ class AlunoIniciante(Pessoa):
         super().__init__(nome, idade)
         self.__plano = plano
         self.__horarios_marcados = []
+        self.__historico = HistoricoAluno()
 
      @property
     def horarios_marcados(self):
