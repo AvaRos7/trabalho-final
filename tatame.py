@@ -67,7 +67,7 @@ class Tatame:
                         raise Exception("Não há vagas mais disponíveis para esse horário!")
                     reserva[2].append(aluno)
                     aluno.horarios_marcados.append(reserva[0])
-                    HistoricoAluno.aulas_realizadas() = HistoricoAluno.aulas_realizadas() + 1
+                    aluno.historico.adicionar_aula()
                     return "Presença confirmada!"
         else:
             return "A opção de confirmar presença é inválida pois sua assinatura NÃO está em dia"
