@@ -1,4 +1,5 @@
-from tatame_error import TatameError
+from historico_abstrato import Historico
+
 class Tatame:
     def __init__(self, nome, horarios, limite_vagas):
         self.__nome = nome
@@ -24,9 +25,6 @@ class Tatame:
     def reservas(self):
         return self.__reservas
 
-    self.__contador_aulas = 0
-        self.__aulas_realizadas = 0
-
     def reservar(self, professor, horario):
         if horario not in self.__horarios:
             raise TatameError("O tatame não está disponível para reservas neste horário!")
@@ -34,7 +32,7 @@ class Tatame:
             if reserva[0] == horario:
                 if reserva[1] == None:
                     reserva[1] = professor
-                    Historico.contador_aulas() = Historico.contador_aulas() + 1
+                    Historico.adicionar_aula_realizada()
                     HistoricoProfessor.aulas_realizadas() = HistoricoProfessor.aulas_realizadas() + 1
                     return f"{horario}:00 reservado para o professor {professor}."
                 else:
